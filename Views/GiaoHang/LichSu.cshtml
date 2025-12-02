@@ -1,0 +1,32 @@
+﻿@model IEnumerable<Food_Delivery_Website.Models.DonHang>
+
+<h3>🧾 Lịch sử đơn hàng đã giao</h3>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Mã đơn</th>
+            <th>Người nhận</th>
+            <th>Địa chỉ</th>
+            <th>Ngày giao</th>
+            <th>Tiền Ship</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var d in Model)
+        {
+            <tr>
+                <td>@d.Id</td>
+                <td>@d.TenNguoiNhan</td>
+                <td>@d.DiaChiGiao</td>
+                <td>@d.NgayTao.ToString("dd/MM/yyyy")</td>
+                <td>@(d.TienShip.ToString("N0")) đ</td>
+            </tr>
+        }
+    </tbody>
+</table>
+<h5>💰 Thống kê thu nhập Shipper</h5>
+<ul class="list-group">
+    <li class="list-group-item">Hôm nay: <strong>@ViewBag.TienNgay</strong></li>
+    
+</ul>

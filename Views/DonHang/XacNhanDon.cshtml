@@ -1,0 +1,56 @@
+﻿@model Food_Delivery_Website.Models.DonHangViewModel
+
+@{
+    ViewData["Title"] = "Xác nhận đơn hàng";
+}
+
+<h2>Xác nhận đơn hàng</h2>
+
+<form asp-action="LuuDon" method="post">
+    <input type="hidden" name="JsonDon" value='@Model.JsonHoaDon' />
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Hinh Anh</th>
+                <th>Ten Mon</th>
+                <th>Don Gia</th>
+                <th>So Luong</th>
+                <th>Thanh Tien</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.ChiTietMons)
+            {
+                <tr>
+                    <td><img src="~/images/@item.HinhAnh" width="60" /></td>
+                    <td>@item.TenMon</td>
+                    <td>@item.Gia</td>
+                    <td>@item.SoLuong</td>
+                    <td>@(item.Gia* item.SoLuong)VND</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <div class="mb-3">
+        <label>Tên người nhận: </label>
+        <input name="TenNguoiNhan" class="form-control" required />
+    </div>
+    <div class="mb-3">
+        <label>Địa chỉ giao: </label>
+        <input name="DiaChiGiao" class="form-control" required />
+    </div>
+    <div class="mb-3">
+        <label>Số điện thoại: </label>
+        <input name="SoDienThoaiNguoiNhan" class="form-control" required />
+    </div>
+    <button type="submit" class="btn btn-primary">Xác nhận đặt hàng</button>
+    @if (TempData["ThongBao"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["ThongBao"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+</form>

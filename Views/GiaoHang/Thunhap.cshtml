@@ -1,0 +1,54 @@
+﻿@model IEnumerable<Food_Delivery_Website.Models.DonHang>
+
+@{
+    ViewData["Title"] = "📊 Thu nhập Shipper";
+}
+
+<h3 class="mb-3">📦 Thống kê thu nhập</h3>
+
+<ul class="list-group mb-4">
+    <li class="list-group-item">Hôm nay: <strong>@ViewBag.TienNgay</strong></li>
+    <li class="list-group-item">Tuần này: <strong>@ViewBag.TienTuan</strong></li>
+    <li class="list-group-item">Tháng này: <strong>@ViewBag.TienThang</strong></li>
+</ul>
+
+<h5 class="mb-2">🔍 Tìm kiếm theo ngày giao</h5>
+<form method="get" class="row g-2 mb-4">
+    <div class="col-md-4">
+        <label for="tuNgay" class="form-label">Từ ngày</label>
+        <input type="date" name="tuNgay" class="form-control" value="@ViewBag.TuNgay" />
+    </div>
+    <div class="col-md-4">
+        <label for="denNgay" class="form-label">Đến ngày</label>
+        <input type="date" name="denNgay" class="form-control" value="@ViewBag.DenNgay" />
+    </div>
+    <div class="col-md-4 d-flex align-items-end">
+        <button type="submit" class="btn btn-primary me-2">Lọc</button>
+        <a asp-action="ThuNhap" class="btn btn-secondary">Đặt lại</a>
+    </div>
+</form>
+
+<h5 class="mb-2">📋 Lịch sử đơn hàng đã giao</h5>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Mã đơn</th>
+            <th>Người nhận</th>
+            <th>Địa chỉ</th>
+            <th>Ngày giao</th>
+            <th>Tiền ship</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var d in Model)
+        {
+            <tr>
+                <td>@d.Id</td>
+                <td>@d.TenNguoiNhan</td>
+                <td>@d.DiaChiGiao</td>
+                <td>@d.NgayTao.ToString("dd/MM/yyyy")</td>
+                <td>@d.TienShip.ToString("N0") đ</td>
+            </tr>
+        }
+    </tbody>
+</table>

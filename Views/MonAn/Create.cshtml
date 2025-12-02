@@ -1,0 +1,33 @@
+﻿@model Food_Delivery_Website.Models.MonAn
+
+@{
+    ViewData["Title"] = "Thêm món ăn";
+}
+
+<h2 class="mb-4">Thêm món ăn mới</h2>
+
+<form asp-action="Create" method="post" enctype="multipart/form-data">
+    <div class="mb-3">
+        <label asp-for="Ten" class="form-label">Tên món</label>
+        <input asp-for="Ten" class="form-control" />
+        <span asp-validation-for="Ten" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Gia" class="form-label">Giá</label>
+        <input asp-for="Gia" class="form-control" type="number" />
+        <span asp-validation-for="Gia" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Chọn hình ảnh</label>
+        <input type="file" name="HinhAnhFile" class="form-control" accept="image/*" />
+    </div>
+
+    <button type="submit" class="btn btn-success">Thêm món</button>
+    <a asp-action="Index" class="btn btn-secondary">Quay lại</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

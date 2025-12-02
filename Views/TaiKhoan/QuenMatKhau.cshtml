@@ -1,0 +1,43 @@
+﻿@{
+    ViewData["Title"] = "Quên mật khẩu";
+}
+
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 100vh;">
+    <div class="row shadow rounded p-4 bg-white" style="min-width: 600px;">
+        <div class="col-md-12">
+
+            <div class="text-center mb-4">
+                <h3 class="fw-bold text-warning">🔐 Quên mật khẩu?</h3>
+                <p class="text-muted small">Đừng lo! Hãy nhập email để chúng tôi gửi lại mật khẩu cho bạn.</p>
+            </div>
+
+            <form asp-action="QuenMatKhau" method="post">
+                <div class="mb-4">
+                    <label for="email" class="form-label fw-bold">Email đã đăng ký</label>
+                    <input type="email" name="email" class="form-control" placeholder="name@example.com" required />
+                    <div class="form-text">Chúng tôi sẽ tìm mật khẩu dựa trên email này.</div>
+                </div>
+
+                @if (ViewBag.ThongBao != null)
+                {
+                    <div class="alert alert-info text-center fade show" role="alert">
+                        @ViewBag.ThongBao
+                    </div>
+                }
+
+                <div class="d-grid gap-2 mt-3">
+                    <button type="submit" class="btn btn-warning btn-lg fw-bold text-white">
+                        📩 Lấy lại mật khẩu
+                    </button>
+                </div>
+
+                <div class="text-center mt-3 pt-3 border-top">
+                    <a href="/TaiKhoan/DangNhap" class="text-decoration-none text-muted fw-bold">
+                        ⬅ Quay lại Đăng nhập
+                    </a>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>

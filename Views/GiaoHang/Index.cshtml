@@ -1,0 +1,37 @@
+﻿@model List<Food_Delivery_Website.Models.DonHang>
+@{
+    ViewData["Title"] = "Danh sách đơn được giao";
+}
+
+<h2>📦 Đơn hàng đang giao</h2>
+
+<table class="table table-bordered">
+    <thead class="table-light">
+        <tr>
+            <th>#</th>
+            <th>Khách hàng</th>
+            <th>Địa chỉ giao</th>
+            <th>Ngày tạo</th>
+            <th>Trạng thái</th>
+            <th>Thao tác</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var d in Model)
+        {
+            <tr>
+                <td>@d.Id</td>
+                <td>@d.TenNguoiNhan</td>
+                <td>@d.DiaChiGiao</td>
+                <td>@d.NgayTao.ToString("dd/MM/yyyy")</td>
+                <td><span class="badge bg-warning text-dark">@d.TrangThai</span></td>
+                <td>
+                    <form asp-action="DaGiao" asp-controller="GiaoHang" method="post">
+                        <input type="hidden" name="id" value="@d.Id" />
+                        <button type="submit" class="btn btn-success btn-sm">✅ Đã giao</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

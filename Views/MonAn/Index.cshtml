@@ -1,0 +1,37 @@
+﻿@model IEnumerable<Food_Delivery_Website.Models.MonAn>
+
+@{
+    ViewData["Title"] = "Quản lý món ăn";
+}
+
+<h2 class="mb-4">Quản lý món ăn</h2>
+
+<a asp-action="Create" class="btn btn-success mb-3">➕ Thêm món mới</a>
+
+<table class="table table-bordered table-hover">
+    <thead class="table-light">
+        <tr>
+            <th>Ảnh</th>
+            <th>Tên món</th>
+            <th>Giá</th>
+            <th>Thao tác</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    <img src="~/images/@item.HinhAnh" width="80" />
+                </td>
+                <td>@item.Ten</td>
+                <td>@item.Gia.ToString("N0") VNĐ</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm">✏️ Sửa</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm"
+                       onclick="return confirm('Bạn có chắc chắn muốn xóa món này không?')">🗑️ Xóa</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

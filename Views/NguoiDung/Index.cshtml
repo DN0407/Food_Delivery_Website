@@ -1,0 +1,53 @@
+﻿@model IEnumerable<Food_Delivery_Website.Models.NguoiDung>
+
+@{
+    var selectedVaiTro = Context.Request.Query["vaiTro"].ToString();
+    var searchTen = Context.Request.Query["hoTen"].ToString();
+}
+
+<h3>Danh sách người dùng</h3>
+
+<form method="get" asp-action="Index" class="row g-3 mb-3">
+    <div class="col-md-4">
+        <label class="form-label">Tìm theo tên:</label>
+        <input type="text" name="hoTen" value="@searchTen" class="form-control" />
+    </div>
+    <div class="col-md-4">
+        <label class="form-label">Vai trò:</label>
+        <select name="vaiTro" class="form-select">
+            <option value="">-- Tất cả --</option>
+            <option value="Admin" selected="@(selectedVaiTro == "Admin")">Admin</option>
+            <option value="KhachHang" selected="@(selectedVaiTro == "KhachHang")">Khách hàng</option>
+            <option value="Shipper" selected="@(selectedVaiTro == "Shipper")">Shipper</option>
+        </select>
+    </div>
+    <div class="col-md-4 d-flex align-items-end">
+        <button type="submit" class="btn btn-primary">Tìm kiếm</button>
+    </div>
+</form>
+
+<table class="table table-bordered table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>Họ tên</th>
+            <th>Email</th>
+            <th>Vai trò</th>
+            <th>Chức năng</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.HoTen</td>
+                <td>@item.Email</td>
+                <td>@item.VaiTro</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Sửa</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger"
+                       onclick="return confirm('Bạn có chắc muốn xóa người dùng này?');">Xóa</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

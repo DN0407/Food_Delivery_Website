@@ -1,0 +1,40 @@
+﻿@model IEnumerable<Food_Delivery_Website.Models.DonHang>
+@{
+    var shippers = ViewBag.Shippers as List<Food_Delivery_Website.Models.NguoiDung>;
+}
+
+<h3>Phân công đơn hàng cho shipper</h3>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Mã đơn</th>
+            <th>Người nhận</th>
+            <th>Địa chỉ</th>
+            <th>Phân công</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var d in Model.Where(d => d.TrangThai != "DaHuy"))
+        {
+            <tr>
+                <td>@d.Id</td>
+                <td>@d.TenNguoiNhan</td>
+                <td>@d.DiaChiGiao</td>
+                <td>
+                    <form asp-action="GanShipper" method="post">
+                        <input type="hidden" name="donHangId" value="@d.Id" />
+                        <select name="shipperId" class="form-select d-inline w-auto">
+                            @foreach (var s in shippers)
+                            {
+                                <option value="@s.Id">@s.HoTen</option>
+                            }
+                        </select>
+                        <button type="submit" class="btn btn-sm btn-primary">Giao</button>
+                    </form>
+                </td>
+            </tr>
+        }
+        
+    </tbody>
+</table>

@@ -1,0 +1,105 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Food_Delivery_Website</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/DeliveryApp.styles.css" asp-append-version="true" />
+</head>
+<body>
+    @{
+        var role = Context.Session.GetString("VaiTro");
+        var userName = Context.Session.GetString("TenNguoiDung");
+
+        bool isGuest = string.IsNullOrEmpty(role);
+        string hienThiRole = isGuest ? "KhachHang" : role;
+    }
+
+    <div class="bg-light d-flex justify-content-between align-items-center px-4 py-2 border-bottom">
+        @if (!isGuest)
+        {
+            @if (hienThiRole == "Admin") 
+            {
+                <a class="fw-bold text-dark fs-2 text-decoration-none" href="/ThongKe/Index">Food Delivery</a>
+            }
+            @if (hienThiRole == "KhachHang")
+            {
+                <a class="fw-bold text-dark fs-2 text-decoration-none" href="/DonHang/Create">Food Delivery</a>
+            }
+            @if (hienThiRole == "Shipper")
+            {
+                <a class="fw-bold text-dark fs-2 text-decoration-none" href="/Home/ShipperDashboard">Food Delivery</a>
+            }
+            <div class="d-flex gap-2">
+                <a class="btn btn-primary btn-sm">👤 Xin chào, @userName (@role)</a>
+                <a class="btn btn-danger btn-outline-danger btn-sm" href="/TaiKhoan/DangXuat">🔓 Đăng xuất</a>
+            </div>
+        }
+        else
+        {
+            <a class="fw-bold text-dark fs-2 text-decoration-none" href="/DonHang/Create">Food Delivery</a>
+            <div class="d-flex gap-2">
+                <a class="btn btn-primary btn-sm" href="/TaiKhoan/DangNhap">🔑 Đăng nhập</a>
+                <a class="btn btn-primary btn-sm" href="/TaiKhoan/DangKy">📝 Đăng ký</a>
+            </div>
+        }
+    </div>
+
+    <div class="container-fluid">
+        <div class="row">
+            @{
+                var controller = ViewContext.RouteData.Values["Controller"]?.ToString();
+                bool isLoginPage = (controller == "TaiKhoan");
+            }
+
+            @if (!isLoginPage)
+            {
+                <div class="col-md-3 bg-dark text-white min-vh-100 sidebar">
+                    <h5 class="text-info mt-3">
+                        @(isGuest ? "Menu Khách" : role)
+                    </h5>
+                    <hr class="bg-light" />
+
+                    @if (hienThiRole == "Admin")
+                    {
+                        <a class="d-block text-white py-2 px-2 text-decoration-none hover-bg" href="/ThongKe/Index">📊 Thống kê</a>
+                        <a class="d-block text-white py-2 px-2 text-decoration-none hover-bg" href="/DonHang/QuanLyDonHang">📋 Quản lý đơn hàng</a>
+                        <a class="d-block text-white py-2 px-2 text-decoration-none hover-bg" href="/PhanCong/Index">🖥️ Phân công</a>
+                        <a class="d-block text-white py-2 px-2 text-decoration-none hover-bg" href="/NguoiDung/Index">👥 Quản lý người dùng</a>
+                    }
+                    else if (hienThiRole == "KhachHang")
+                    {
+                        <a class="d-block text-white py-2 px-2 text-decoration-none hover-bg" href="/DonHang/Create">🛒 Tạo đơn</a>
+                        <a class="d-block text-white py-2 px-2 text-decoration-none hover-bg" href="/DonHang/MyOrders">📦 Đơn hàng của tôi</a>
+                        <a class="d-block text-white py-2 px-2 text-decoration-none hover-bg" href="/DonHang/LichSu">📜 Lịch sử đơn hàng</a>
+                    }
+                    else if (hienThiRole == "Shipper")
+                    {
+                        <a class="d-block text-white py-2 px-2 text-decoration-none hover-bg" href="/GiaoHang/Index">🚚 Đơn được giao</a>
+                        <a class="d-block text-white py-2 px-2 text-decoration-none hover-bg" href="/GiaoHang/LichSu">✅ Lịch sử đã giao</a>
+                    }
+                </div>
+            }
+
+            <div class="@(isLoginPage ? "col-12" : "col-md-9") py-3">
+                @if (TempData["ThongBao"] != null)
+                {
+                    <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                        @TempData["ThongBao"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                }
+
+                @RenderBody()
+            </div>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

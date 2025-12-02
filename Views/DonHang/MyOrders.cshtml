@@ -1,0 +1,52 @@
+﻿@model IEnumerable<Food_Delivery_Website.Models.DonHang>
+
+<h3>Đơn hàng của tôi</h3>
+@if (TempData["ThongBao"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["ThongBao"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Đóng"></button>
+    </div>
+}
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Mã</th>
+            <th>Người nhận</th>
+            <th>Địa chỉ</th>
+            <th>Trạng thái</th>
+            <th>Tổng tiền</th>
+            <th>Thao tác</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var d in Model)
+        {
+            <tr>
+                <td>@d.Id</td>
+                <td>@d.TenNguoiNhan</td>
+                <td>@d.DiaChiGiao</td>
+                <td>@d.TrangThai</td>
+                <td>@(d.DonGia + d.TienShip)VND</td>
+                <td>
+                    @if (d.TrangThai == "ChoLayHang" || d.TrangThai == "DangGiao")
+                    {
+                        <form asp-action="HoanTac" method="post" style="display:inline">
+                            <input type="hidden" name="id" value="@d.Id" />
+                            <button class="btn btn-warning btn-sm" onclick="return confirm('Xác nhận hủy đơn hàng này?')">↩️ Hoàn tác</button>
+                        </form>
+                    }
+
+                    @if (d.TrangThai == "DaGiao")
+                    {
+                        <form asp-action="HoanThanh" method="post" style="display:inline">
+                            <input type="hidden" name="id" value="@d.Id" />
+                            <button class="btn btn-success btn-sm" onclick="return confirm('Xác nhận đã nhận hàng?')">✅ Hoàn thành</button>
+                        </form>
+                    }
+                </td>
+               
+            </tr>
+        }
+    </tbody>
+</table>

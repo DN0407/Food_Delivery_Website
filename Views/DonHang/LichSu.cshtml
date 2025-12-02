@@ -1,0 +1,71 @@
+﻿@using Newtonsoft.Json
+@model IEnumerable<Food_Delivery_Website.Models.DonHang>
+
+<h2 class="mb-4">Lịch sử đơn hàng</h2>
+
+<form method="get" class="row g-3 mb-4">
+    <div class="col-md-3">
+        <label for="tuNgay" class="form-label">Từ ngày</label>
+        <input type="date" class="form-control" id="tuNgay" name="tuNgay" value="@Context.Request.Query["tuNgay"]" />
+    </div>
+    <div class="col-md-3">
+        <label for="denNgay" class="form-label">Đến ngày</label>
+        <input type="date" class="form-control" id="denNgay" name="denNgay" value="@Context.Request.Query["denNgay"]" />
+
+    </div>
+    <div class="col-md-3 align-self-end">
+        <button type="submit" class="btn btn-primary">🔍 Tìm kiếm</button>
+    </div>
+</form>
+@{
+    var tongTien = Model.Sum(d => d.TongTien);
+}
+<div class="alert alert-info mt-3">
+    💰 <strong>Tổng tiền đã chi:</strong> @String.Format("{0:N0} VND", tongTien)
+</div>
+
+<table class="table table-bordered table-hover">
+    <thead class="table-light">
+        <tr>
+            <th>Mã</th>
+            <th>Người nhận</th>
+            <th>Địa chỉ</th>
+            <th>Ngày tạo</th>
+            <th>Trạng thái</th>
+            <th>Tổng tiền</th>
+            <th>Người giao hàng</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var d in Model)
+        {
+            <tr>
+                <td>@d.Id</td>
+                <td>@d.TenNguoiNhan</td>
+                <td>@d.DiaChiGiao</td>
+                <td>@d.NgayTao.ToString("dd/MM/yyyy")</td>
+                <td>@d.TrangThai</td>
+                <td>@String.Format("{0:N0} VND", d.TongTien)</td>
+                <td>@(d.Shipper != null ? d.Shipper.HoTen : "Chưa giao")</td>
+            </tr>
+            <tr>
+                <td colspan="7">
+                    <div class="row">
+                        @{
+                            var dsMon = Newtonsoft.Json.JsonConvert.DeserializeObject<List<Food_Delivery_Website.Models.MonDaChon>>(d.JsonChiTiet);
+                        }
+                        @foreach (var mon in dsMon)
+                        {
+                            <div class="col-md-3 text-center mb-2">
+                                <img src="~/images/@mon.HinhAnh" class="img-thumbnail" style="width: 80px; height: 80px;" />
+                                <div><strong>@mon.TenMon</strong></div>
+                                <div>SL: <strong>@mon.SoLuong</strong></div>
+                            </div>
+                        }
+                    </div>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+

@@ -1,0 +1,24 @@
+﻿@model List<Food_Delivery_Website.Models.MonAn>
+@{
+    ViewData["Title"] = "Chọn món ăn";
+}
+
+<h3>Chọn món ăn để đặt</h3>
+<form asp-action="XacNhanDon" method="post">
+    <div class="row">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-4 mb-3">
+                <div class="card">
+                    <img src="@Url.Content("~/images/" + item.HinhAnh)" class="card-img-top" height="150" alt="@item.Ten" />
+                    <div class="card-body">
+                        <h5>@item.Ten</h5>
+                        <p>Giá: @item.Gia.ToString("N0") VNĐ</p>
+                        <input type="number" name="soLuong[@item.Id]" class="form-control" min="0" value="0" />
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+    <button type="submit" class="btn btn-success">Giao hàng</button>
+</form>
